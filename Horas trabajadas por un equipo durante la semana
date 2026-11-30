@@ -1,0 +1,48 @@
+#Nombre estudiante: Mayerly Carolina Vargas Cardozo
+# Grupo: 213022-451
+# Programa: Ingenieria de Telecomunicaciones
+# Codigo fuente: autoria propia 
+#--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Problema 5:Una matriz registra las horas trabajadas por un equipo durante la semana con el siguiente formato: [Nombre del recurso, Lunes, Martes, Miercoles, Jueves, Viernes] Se requiere calcular el total de horas semanales por persona y clasificar su jornada laboral. 
+#Requisitos de desarrollo:
+# Matriz: Crear una matriz con 4 recursos, registrando las horas trabajadas cada dia (valores numericos)
+#Modulos: Implementar una funcion que: o Calcule la suma total de horas semanales por recurso. o Clasifique la jornada laboral.
+#Logica de negocio: o Si el total de horas semanales es mayor a 40, clasificar como Sobretiempo. o Si no excede el umbral, clasificar como Horario estandar
+#Salida: Mostrar el nombre de cada recurso, el total de horas semanales trabajadas y la clasificacion de su jornada
+#--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+# Matriz de horas trabajadas durante la semana
+# [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+
+recursos = [
+    ["Carolina", 8, 8, 8, 8, 8],
+    ["Daniel", 8, 8, 8, 8, 10],
+    ["Alejandro", 7, 8, 8, 7, 8],
+    ["Fabian", 9, 9, 9, 8, 9]
+]
+
+# Función para calcular las horas y clasificar la jornada
+def calcular_jornada(recurso):
+    total_horas = sum(recurso[1:6])
+
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+
+    return total_horas, clasificacion
+
+
+# Mostrar los resultados
+print("==========================================")
+print("       REPORTE DE HORAS SEMANALES")
+print("==========================================")
+
+for recurso in recursos:
+    total, clasificacion = calcular_jornada(recurso)
+
+    print("Nombre del recurso:", recurso[0])
+    print("Total de horas trabajadas:", total)
+    print("Clasificación:", clasificacion)
+    print("------------------------------------------")
